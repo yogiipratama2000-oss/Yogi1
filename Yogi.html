@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Nama Kamu</title>
+    <style>
+        /* Variabel Warna (Default: Dark Mode) */
+        :root {
+            --bg: #0b1120;
+            --surface: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+        }
+
+        /* Variabel Warna untuk Light Mode */
+        [data-theme="light"] {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --accent: #0284c7;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background-color 0.25s, color 0.25s;
+        }
+
+        /* Navigasi */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-right a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .nav-right a:hover { color: var(--accent); }
+
+        #theme-toggle {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section { padding: 4.5rem 0 2rem; }
+
+        /* Hero */
+        .hero {
+            padding-top: 6rem;
+            padding-bottom: 4rem;
+        }
+
+        .badge {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        [data-theme="dark"] .btn { color: #0b1120; }
+
+        /* Section Title */
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Grid Proyek */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            background: var(--bg);
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+
+        .card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Skills */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 4rem;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .socials a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .socials a:hover { color: var(--accent); }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">Yogi.</a>
+            <div class="nav-right">
+                <div class="nav-links" style="display: flex; gap: 1.25rem;">
+                    <a href="#proyek">Proyek</a>
+                    <a href="#keahlian">Keahlian</a>
+                    <a href="#kontak">Kontak</a>
+                </div>
+                <button id="theme-toggle" aria-label="Ganti Tema">☀️ Terang</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <span class="badge">Halo, selamat datang </span>
+            <h1>Saya Yogi Pratama,<br>Web Developer.</h1>
+            <p>
+                Fokus membangun website yang cepat, fungsional, dan responsif. Saat ini terbuka untuk peluang kerja maupun kolaborasi proyek lepas.
+            </p>
+            <a href="#proyek" class="btn">Lihat Karya Saya</a>
+        </section>
+
+        <!-- Proyek -->
+        <section id="proyek">
+            <h2>Proyek Pilihan</h2>
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <h3>Catatan Keuangan Harian</h3>
+                        <p>Aplikasi pencatat pemasukan dan pengeluaran sederhana berbasis browser menggunakan LocalStorage.</p>
+                    </div>
+                    <div>
+                        <div class="tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <a href="https://github.com" target="_blank">Lihat Proyek &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Web Profil Kafe Lokal</h3>
+                        <p>Landing page responsif dengan daftar menu interaktif dan tombol pemesanan langsung ke WhatsApp.</p>
+                    </div>
+                    <div>
+                        <div class="tags">
+                            <span class="tag">CSS Grid</span>
+                            <span class="tag">Responsive</span>
+                        </div>
+                        <a href="https://github.com" target="_blank">Lihat Proyek &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Pencari Resep Masakan</h3>
+                        <p>Aplikasi web untuk mencari ide masakan berdasarkan bahan yang tersedia menggunakan API publik.</p>
+                    </div>
+                    <div>
+                        <div class="tags">
+                            <span class="tag">REST API</span>
+                            <span class="tag">Fetch JS</span>
+                        </div>
+                        <a href="https://github.com" target="_blank">Lihat Proyek &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Keahlian -->
+        <section id="keahlian">
+            <h2>Keahlian & Teknologi</h2>
+            <div class="skills">
+                <span class="skill">HTML5</span>
+                <span class="skill">CSS3 / Tailwind</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">React</span>
+                <span class="skill">Git & GitHub</span>
+                <span class="skill">Vercel</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Kontak -->
+    <footer id="kontak" class="container">
+        <h2 style="border: none; margin-bottom: 0.5rem;">Hubungi Saya</h2>
+        <p>Silakan kirim pesan jika ingin berdiskusi atau bekerja sama.</p>
+        <div class="socials">
+            <a href="mailto:emailkamu@domain.com">Email</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+        <p>&copy;Yogi.</p>
+    </footer>
+
+    <!-- Script Toggle Light/Dark Mode -->
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        toggleBtn.addEventListener('click', () => {
+            const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+            htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            toggleBtn.textContent = isDark ? '🌙 Gelap' : '☀️ Terang';
+        });
+    </script>
+</body>
+</html>
